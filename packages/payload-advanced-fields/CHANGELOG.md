@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2 - 2026-12-07
+
+- The Color Field no longer passes `showTriangle` or `presets` to pickers that don't take them, which logged a React unknown-prop warning with the default Sketch picker.
+- `presetColors` now show in the Sketch, Block and Github pickers, which ignored them before.
+
 ## 2.0.1 - 2026-11-10
 
 - A blank link, such as the field's default, now counts as no link: optional link fields save empty instead of failing with "Enter a label", and store `null`.

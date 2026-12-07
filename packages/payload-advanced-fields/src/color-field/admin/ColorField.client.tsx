@@ -238,17 +238,6 @@ const ColorField = ({
   // Get the picker component
   const PickerComponent = PickerMap[pickerType as keyof typeof PickerMap] || Sketch;
 
-  // Convert preset colors for different picker types
-  // Note: Sketch, Block, and Github use 'presets' prop
-  // Circle uses 'colors' prop
-  const presets = useMemo(() => {
-    const presetsArray = processedPresetColors.map((p) => p.hex);
-    if (['sketch', 'block', 'github'].includes(pickerType)) {
-      return presetsArray;
-    }
-    return undefined;
-  }, [processedPresetColors, pickerType]);
-
   // Handle color change from picker
   const handleColorChange = useCallback(
     (colorData: any) => {
@@ -366,21 +355,15 @@ const ColorField = ({
       props.disableAlpha = disableAlpha;
     }
 
-    // Only add presets for pickers that support it (NOT for wheel, colorful, chrome, material)
-    const presetsOnlyPickers = ['sketch', 'block', 'github'];
-    if (presets && presetsOnlyPickers.includes(pickerType)) {
-      props.presets = presets;
+    // Unknown props fall through to a DOM element, so each picker only gets the prop names it accepts.
+    const presetHexes = processedPresetColors.map((p) => p.hex);
+    if (presetHexes.length > 0) {
+      if (pickerType === 'sketch') props.presetColors = presetHexes;
+      if (['block', 'github', 'compact'].includes(pickerType)) props.colors = presetHexes;
     }
 
-    // Circle picker replaced with CustomSwatchPicker (no longer uses presets prop)
-
-    // Compact picker should only show preset colors
-    if (pickerType === 'compact' && processedPresetColors.length > 0) {
-      props.colors = processedPresetColors.map((p) => p.hex);
-    }
-
-    // Add showTriangle={false} for Sketch, Block, Github, Chrome, Material (all will use tooltip)
-    if (['sketch', 'block', 'github', 'chrome', 'material'].includes(pickerType)) {
+    // Chrome forwards showTriangle to its inner Github picker
+    if (['block', 'github', 'chrome'].includes(pickerType)) {
       props.showTriangle = false;
     }
 
@@ -394,7 +377,6 @@ const ColorField = ({
     supportsAlpha,
     shouldShowAlpha,
     disableAlpha,
-    presets,
     processedPresetColors,
   ]);
 
