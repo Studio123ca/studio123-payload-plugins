@@ -58,7 +58,8 @@ export const handlers = [
       alt: 'Sample',
       filename: 'reframe-sample.svg',
       mimeType: 'image/svg+xml',
-      url: '/reframe-sample.svg',
+      // Relative, so it resolves under GitHub Pages' /studio123-payload-plugins/ base too.
+      url: './reframe-sample.svg',
     }),
   ),
   http.all('/storybook-api/*', () =>
