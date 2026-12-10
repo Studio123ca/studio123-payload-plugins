@@ -22,6 +22,7 @@ const config: StorybookConfig = {
         { slug: 'users', auth: true, fields: [] },
         { slug: 'stories', fields: [] },
         { slug: 'pages', admin: { useAsTitle: 'title' }, fields: [{ name: 'title', type: 'text' }] },
+        { slug: 'media', upload: true, fields: [{ name: 'alt', type: 'text' }] },
       ],
     } as Config);
     const i18n = await initI18n({ config: { supportedLanguages: { en } }, context: 'client', language: 'en' });

@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useAllFormFields } from '@payloadcms/ui';
-import { reduceFieldsToValues } from 'payload/shared';
+import { useAllFormFields, useForm } from '@payloadcms/ui';
 import { useMemo } from 'react';
 import { DataTableField } from '../src/data-table-field/admin/DataTableField.js';
 import { dataTableField } from '../src/data-table-field/server/field.js';
@@ -214,8 +213,8 @@ function LargeDataTableStory(args: Args, { globals }: any) {
 }
 
 function APIResponsePanel({ options }: { options: ResolvedDataTableOptions }) {
-  const [fields] = useAllFormFields();
-  const value = reduceFieldsToValues(fields, true).example ?? null;
+  useAllFormFields(); // re-render on every change
+  const value = useForm().getData().example ?? null;
   const response = useMemo(() => {
     const field = dataTableField({
       formulas: { enabled: options.formulas.enabled },

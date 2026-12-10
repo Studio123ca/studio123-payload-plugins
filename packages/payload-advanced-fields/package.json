@@ -1,6 +1,6 @@
 {
   "name": "@studio123/payload-advanced-fields",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -68,6 +68,14 @@
       "types": "./dist/message-field/client.d.ts",
       "default": "./dist/message-field/client.js"
     },
+    "./reframe": {
+      "types": "./dist/reframe-field/index.d.ts",
+      "default": "./dist/reframe-field/index.js"
+    },
+    "./reframe/client": {
+      "types": "./dist/reframe-field/client.d.ts",
+      "default": "./dist/reframe-field/client.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -96,8 +104,8 @@
     "storybook:typecheck": "tsc -p .storybook/tsconfig.json"
   },
   "peerDependencies": {
-    "@payloadcms/ui": ">=4.0.0-beta.7 <4.0.0-c || ^4.0.0",
-    "payload": ">=4.0.0-beta.7 <4.0.0-c || ^4.0.0",
+    "@payloadcms/ui": ">=4.0.0-beta.13 <4.0.0-c || ^4.0.0",
+    "payload": ">=4.0.0-beta.13 <4.0.0-c || ^4.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
@@ -117,8 +125,8 @@
     "validator": "^13.15.35"
   },
   "devDependencies": {
-    "@payloadcms/translations": "4.0.0-beta.7",
-    "@payloadcms/ui": "4.0.0-beta.7",
+    "@payloadcms/translations": "4.0.0-beta.13",
+    "@payloadcms/ui": "4.0.0-beta.13",
     "@storybook/addon-a11y": "10.6.0",
     "@storybook/addon-docs": "10.6.0",
     "@storybook/react-vite": "10.6.0",
@@ -129,7 +137,9 @@
     "jsdom": "26.1.0",
     "msw": "3.0.0",
     "msw-storybook-addon": "3.0.3",
-    "payload": "4.0.0-beta.7",
+    "payload": "4.0.0-beta.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "storybook": "10.6.0",
     "typescript": "6.0.3",
     "vite": "8.3.1"

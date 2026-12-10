@@ -11,7 +11,6 @@ import {
   useForm,
 } from '@payloadcms/ui';
 import type { ClientField, FormState, LinkAdapterProps, ServerFunctionClient } from 'payload';
-import { reduceFieldsToValues } from 'payload/shared';
 import config from 'virtual:payload-story-config';
 import { demoUser, permissions } from './api.js';
 
@@ -84,8 +83,8 @@ function hydrateRows(formState: FormState, fields?: ClientField[]): FormState {
 }
 
 function ValuePanel({ showError }: { showError: boolean }) {
-  const [fields] = useAllFormFields();
-  const { dispatchFields } = useForm();
+  useAllFormFields(); // re-render on every change
+  const { dispatchFields, getData } = useForm();
   // Server errors are applied after local validation, just like an API response.
   const addError = () =>
     dispatchFields({ type: 'ADD_SERVER_ERRORS', errors: [{ path, message: 'Example server validation error.' }] });
@@ -99,7 +98,7 @@ function ValuePanel({ showError }: { showError: boolean }) {
           </button>
         )}
       </div>
-      <pre data-testid="field-value">{JSON.stringify(reduceFieldsToValues(fields, true).example ?? null, null, 2)}</pre>
+      <pre data-testid="field-value">{JSON.stringify(getData().example ?? null, null, 2)}</pre>
       <p>In-memory form state. Database persistence, access checks, and server hooks require a real Payload app.</p>
     </aside>
   );
@@ -111,16 +110,22 @@ export function PayloadField({
   theme = 'light',
   locale = 'en',
   fields,
+  extraState,
 }: {
   children: ReactNode;
   args: FieldControls;
   theme?: 'light' | 'dark';
   locale?: string;
   fields?: ClientField[];
+  /** Sibling fields the story's field reads, keyed by path. */
+  extraState?: FormState;
 }) {
   const [reset, setReset] = useState(0);
-  const storyKey = JSON.stringify([args, theme, locale, fields, reset]);
-  const initialState = useMemo(() => makeState(args.initialValue, fields), [args.initialValue, fields]);
+  const storyKey = JSON.stringify([args, theme, locale, fields, extraState, reset]);
+  const initialState = useMemo(
+    () => ({ ...makeState(args.initialValue, fields), ...extraState }),
+    [args.initialValue, fields, extraState],
+  );
   const onChange = useMemo(
     () => [async ({ formState }: { formState: FormState }) => hydrateRows(formState, fields)],
     [fields],
@@ -161,15 +166,17 @@ export function PayloadField({
           dir: 'ltr',
           fallbackLang: 'en',
           highContrastMode: false,
+          highContrastModeSource: 'fallback',
           isEmbedded: false,
           isNavOpen: false,
           languageCode: 'en',
           languageOptions: [{ value: 'en', label: 'English' }],
           locale,
           permissions,
+          shouldShowHelpTooltips: false,
           suppressHydrationWarning: false,
           theme,
-          themeSource: 'default',
+          themeSource: 'fallback',
           translations: en.translations,
           user: demoUser,
         }}

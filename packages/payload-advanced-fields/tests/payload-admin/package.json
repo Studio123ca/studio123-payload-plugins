@@ -11,12 +11,12 @@
     "test:e2e": "npm run build:plugin && npm run generate:importmap && playwright test"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "4.0.0-beta.7",
-    "@payloadcms/next": "4.0.0-beta.7",
+    "@payloadcms/db-postgres": "4.0.0-beta.13",
+    "@payloadcms/next": "4.0.0-beta.13",
     "@studio123/payload-advanced-fields": "file:../..",
     "cross-env": "^7.0.3",
-    "next": "16.4.2",
-    "payload": "4.0.0-beta.7",
+    "next": "16.4.5",
+    "payload": "4.0.0-beta.13",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsx": "^4.20.6"

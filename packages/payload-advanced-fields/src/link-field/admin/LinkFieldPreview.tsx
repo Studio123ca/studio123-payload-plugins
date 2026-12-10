@@ -41,10 +41,10 @@ export function LinkFieldPreview({ collectionSlugs, onClear, onEdit, renderLabel
         justifyContent: 'space-between',
         alignItems: 'center',
         gap: '0.75rem',
-        border: '1px solid var(--theme-elevation-150)',
+        border: '1px solid var(--color-border)',
         borderRadius: '4px',
         padding: '0.75rem 0.875rem',
-        background: 'var(--theme-elevation-50)',
+        background: 'var(--color-bg-secondary)',
         width: 'clamp(16rem, 100%, 100%)',
         maxWidth: '100%',
         minHeight: '4.75rem',
@@ -68,7 +68,7 @@ export function LinkFieldPreview({ collectionSlugs, onClear, onEdit, renderLabel
             {renderLabel ? renderLabel({ label, value }) : label}
           </div>
         ) : null}
-        <div style={{ color: 'var(--theme-elevation-500)', wordBreak: 'break-all' }}>
+        <div style={{ color: 'var(--color-text-secondary)', wordBreak: 'break-all' }}>
           {url ? (
             <a
               href={url}

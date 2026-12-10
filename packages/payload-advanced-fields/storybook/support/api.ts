@@ -9,7 +9,7 @@ const pages = [
 export const permissions = {
   canAccessAdmin: true,
   collections: Object.fromEntries(
-    ['users', 'stories', 'pages'].map((slug) => [
+    ['users', 'stories', 'pages', 'media'].map((slug) => [
       slug,
       {
         create: true,
@@ -51,6 +51,15 @@ export const handlers = [
   // The Link field's title lookup currently uses /api directly.
   http.get('/api/pages/:id', ({ params }) =>
     HttpResponse.json(pages.find((page) => page.id === params.id) ?? pages[0]),
+  ),
+  http.get('/storybook-api/media/:id', ({ params }) =>
+    HttpResponse.json({
+      id: params.id,
+      alt: 'Sample',
+      filename: 'reframe-sample.svg',
+      mimeType: 'image/svg+xml',
+      url: '/reframe-sample.svg',
+    }),
   ),
   http.all('/storybook-api/*', () =>
     HttpResponse.json(

@@ -272,7 +272,7 @@ export function PhoneField(props: Props) {
     borderRadius: 0,
     boxShadow: 'none',
   };
-  const controlBorderColor = hasInputError ? 'var(--field-color-border-error)' : 'var(--theme-elevation-150)';
+  const controlBorderColor = 'var(--field-color-border)';
   const rootStyle = {
     ...styles,
     ...(field.admin?.width ? { width: field.admin.width } : { flex: '1 1 0%' }),
@@ -286,25 +286,15 @@ export function PhoneField(props: Props) {
       <div className={`${fieldBaseClass}__wrap`}>
         <FieldError message={inputError} path={path} showError={showInputError} />
         <div ref={wrapperRef} style={{ display: 'grid', gap: '0.5rem', width: '100%' }}>
-          <div
-            style={{
-              alignItems: 'stretch',
-              border: `1px solid ${controlBorderColor}`,
-              borderRadius: '8px',
-              display: 'flex',
-              overflow: 'hidden',
-              width: '100%',
-            }}
-          >
+          <div className={['form-input-group', hasInputError && 'form-input-group-error'].filter(Boolean).join(' ')}>
             {countriesEnabled ? (
               <div
                 aria-label="Country"
                 style={{
                   ...sharedControlStyle,
                   alignItems: 'center',
-                  background: 'var(--theme-elevation-100)',
                   borderRight: `1px solid ${controlBorderColor}`,
-                  color: 'var(--theme-text)',
+                  color: 'var(--field-color-text)',
                   display: 'inline-flex',
                   flex: '0 0 auto',
                   fontSize: 'inherit',
@@ -322,6 +312,9 @@ export function PhoneField(props: Props) {
                     ...sharedControlStyle,
                     appearance: 'auto',
                     color: 'inherit',
+                    // A native select is as wide as its longest option; fit it to the estimated box instead.
+                    width: '100%',
+                    minWidth: 0,
                     cursor: isReadOnly ? 'default' : 'pointer',
                     font: 'inherit',
                     padding: '0.625rem 0',

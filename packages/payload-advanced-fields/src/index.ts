@@ -59,3 +59,8 @@ export type {
   ResolvedDataTableDimensionOptions,
   ResolvedDataTableOptions,
 } from './data-table-field/index.js';
+
+export { reframeField } from './reframe-field/server/field.js';
+export type { ReframeField, ReframeFieldConfig } from './reframe-field/server/field.js';
+export { DEFAULT_FOCAL, normalizeFocal } from './reframe-field/shared/focal.js';
+export type { Focal } from './reframe-field/shared/focal.js';

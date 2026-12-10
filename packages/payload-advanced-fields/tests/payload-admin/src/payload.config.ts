@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { buildConfig } from 'payload';
 import { FieldShowcases } from './collections/FieldShowcases';
+import { Media } from './collections/Media';
 import { Users } from './collections/Users';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +21,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname, '..') },
   },
-  collections: [Users, FieldShowcases],
+  collections: [Users, Media, FieldShowcases],
   secret: process.env.PAYLOAD_SECRET ?? 'payload-fields-fixture-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

@@ -163,10 +163,10 @@ const CodeField = ({ path, field, readOnly, height, language = DEFAULT_CODE_LANG
         <FieldError path={path} showError={showError} />
         <div
           style={{
-            border: '1px solid var(--theme-elevation-200)',
+            border: '1px solid var(--color-border-strong)',
             borderRadius: '4px',
             overflow: 'hidden',
-            background: 'var(--theme-elevation-50)',
+            background: 'var(--color-bg-secondary)',
           }}
         >
           <CodeMirror

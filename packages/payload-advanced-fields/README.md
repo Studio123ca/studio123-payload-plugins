@@ -18,6 +18,7 @@ A collection of enhanced field types for Payload CMS.
 - **Link Field** - Internal/external link management with validation
 - **Phone Field** - Canonical phone data with country selector, extension input, validation, and custom formatting
 - **Message Field** - Localized, tone-aware admin notices that do not store a value
+- **Reframe Field** - An image or video upload with a fixed-ratio frame you drag to set the focal point
 - **Data Table Field** - A spreadsheet-style table built with TanStack Table, Radix menus, CSV import/export, formulas, sticky rows, reordering, row virtualization, and hard limits of 250 rows and 50 columns
 - **Optimized Bundling** - Each field is independently bundled for minimal bloat
 - **Tree-shakeable** - Import only what you need
@@ -39,6 +40,7 @@ npm install @studio123/payload-advanced-fields
 | Link       | [Documentation](docs/LINK_FIELD.md)       | `@studio123/payload-advanced-fields/link`       | Internal/external link field with plugin-level collection config.                                     |
 | Phone      | [Documentation](docs/PHONE_FIELD.md)      | `@studio123/payload-advanced-fields/phone`      | Canonical phone data field with country selector, extension input, validation, and custom formatting. |
 | Message    | [Documentation](docs/MESSAGE_FIELD.md)    | `@studio123/payload-advanced-fields/message`    | Localized admin notice with info, success, warning, and error tones; stores no value.                 |
+| Reframe    | [Documentation](docs/REFRAME_FIELD.md)    | `@studio123/payload-advanced-fields/reframe`    | Image or video upload framed at a set aspect ratio; drag to save the focal point.                     |
 | Data Table | [Documentation](docs/DATA_TABLE_FIELD.md) | `@studio123/payload-advanced-fields/data-table` | Editable JSON table with sorting, resizing, and row/column editing; limited to 250 rows and 50 columns.   |
 
 ---
@@ -62,7 +64,7 @@ const fields = [
 ];
 ```
 
-See the [Data Table field guide](docs/DATA_TABLE_FIELD.md) for the value contract and configuration. Requires Payload and `@payloadcms/ui` 4.0.0-beta.7 or later (4.0 betas and stable 4.x). Use 1.x for `4.0.0-canary.37`.
+See the [Data Table field guide](docs/DATA_TABLE_FIELD.md) for the value contract and configuration. Requires Payload and `@payloadcms/ui` 4.0.0-beta.13 or later (4.0 betas and stable 4.x). Use 2.0.x for beta.7 to beta.12, and 1.x for `4.0.0-canary.37`.
 
 Data Table dimensions default to three initial rows and columns, with maximums of 250 rows and 50 columns. Lower row and column limits can be configured with `rows.max` and `columns.max`. Use a collection when a dataset exceeds these limits. API response IDs and computed formula values are opt-in through `apiResponse`; stored values remain compact by default.
 

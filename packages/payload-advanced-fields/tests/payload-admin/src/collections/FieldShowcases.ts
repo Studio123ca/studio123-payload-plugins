@@ -5,6 +5,7 @@ import {
   linkField,
   messageField,
   phoneField,
+  reframeField,
 } from '@studio123/payload-advanced-fields';
 import type { CollectionConfig } from 'payload';
 
@@ -36,6 +37,6 @@ export const FieldShowcases: CollectionConfig = {
       rows: { max: 200 },
       formulas: { enabled: true, compute: false },
     }),
-
+    reframeField({ name: 'reframeExample', label: 'Reframe field', aspectRatio: '4 / 5' }),
   ],
 };

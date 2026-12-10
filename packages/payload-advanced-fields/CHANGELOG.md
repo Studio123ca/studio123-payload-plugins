@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 - 2026-12-10
+
+- Added the Reframe Field: one admin field that uploads or picks an image or video, shows it in a frame at a set aspect ratio, and saves the focal point as editors drag it (or use the arrow keys). Hover to edit, replace or remove the media.
+- Moved the Link, Code, Phone and Data Table fields off the `--theme-elevation-*`, `--theme-text` and `--style-radius-*` variables, which Payload 4.0.0-beta.13 removed, onto its `--color-*` and `--field-*` tokens. Under beta.13 those fields lost their borders and backgrounds, and the Data Table fell back to light-mode colours in dark mode. The Phone Field now uses Payload's `form-input-group` styles.
+- Requires Payload and `@payloadcms/ui` 4.0.0-beta.13 or a later 4.0 beta, or stable 4.x. The fields now use beta.13's styling tokens, so they'd lose their borders and backgrounds on beta.7 to beta.12. Stay on 2.0.x for those. (`@payloadcms/ui` 4.0.0-beta.14 isn't published yet, so beta.13 is the latest matching pair.)
+
 ## 2.0.2 - 2026-12-07
 
 - The Color Field no longer passes `showTriangle` or `presets` to pickers that don't take them, which logged a React unknown-prop warning with the default Sketch picker.
