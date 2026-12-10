@@ -43,3 +43,13 @@ test('dragFocal moves against the drag, only along the axis that overflows', () 
     y: 50,
   });
 });
+
+test('reframe field accepts positive numbers and width / height ratios', () => {
+  for (const aspectRatio of ['16 / 9', '4/5', '1', '2.35 / 1', '1.5', ' 21 / 9 ', '.75'])
+    assert.equal(reframeField({ name: 'hero', aspectRatio }).fields[0].admin.components.Field.clientProps.aspectRatio, aspectRatio);
+});
+
+test('reframe field throws at config time on an aspect ratio CSS would ignore', () => {
+  for (const aspectRatio of ['16:9', '16x9', '', 'auto', '0', '16 / 0', '-1', '16 / 9 / 2', 'wide', 16])
+    assert.throws(() => reframeField({ name: 'hero', aspectRatio }), /reframeField "hero": aspectRatio must be/);
+});

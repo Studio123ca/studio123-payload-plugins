@@ -15,6 +15,19 @@ export type ReframeFieldConfig = {
 
 export type ReframeField = GroupField;
 
+// A positive number, or "width / height": the part of CSS aspect-ratio worth configuring.
+const ASPECT_RATIO = /^\s*(\d+(\.\d+)?|\.\d+)\s*(\/\s*(\d+(\.\d+)?|\.\d+)\s*)?$/;
+
+// The browser ignores an invalid aspect-ratio, which leaves the frame with no height, so fail at startup instead.
+const assertAspectRatio = (name: string, value: unknown) => {
+  const valid =
+    typeof value === 'string' && ASPECT_RATIO.test(value) && value.split('/').every((part) => Number(part) > 0);
+  if (!valid)
+    throw new Error(
+      `reframeField "${name}": aspectRatio must be a positive number or "width / height", like "16 / 9". Got ${JSON.stringify(value)}.`,
+    );
+};
+
 /**
  * A group holding `media` (an image or video upload) and `focal` ({ x, y } in percent).
  * The admin shows one field: Payload's upload UI until media is chosen, then a frame to drag.
@@ -28,38 +41,41 @@ export const reframeField = ({
   required = false,
   localized = false,
   admin,
-}: ReframeFieldConfig): ReframeField => ({
-  name,
-  type: 'group',
-  label: false,
-  localized,
-  admin: { hideGutter: true, condition: admin?.condition, width: admin?.width },
-  fields: [
-    {
-      name: 'media',
-      type: 'upload',
-      label: label ?? name,
-      relationTo,
-      required,
-      filterOptions: { or: [{ mimeType: { contains: 'image/' } }, { mimeType: { contains: 'video/' } }] },
-      admin: {
-        ...admin,
-        components: {
-          Field: {
-            path: '@studio123/payload-advanced-fields/reframe/client',
-            exportName: 'ReframeField',
-            clientProps: { aspectRatio },
+}: ReframeFieldConfig): ReframeField => {
+  assertAspectRatio(name, aspectRatio);
+  return {
+    name,
+    type: 'group',
+    label: false,
+    localized,
+    admin: { hideGutter: true, condition: admin?.condition, width: admin?.width },
+    fields: [
+      {
+        name: 'media',
+        type: 'upload',
+        label: label ?? name,
+        relationTo,
+        required,
+        filterOptions: { or: [{ mimeType: { contains: 'image/' } }, { mimeType: { contains: 'video/' } }] },
+        admin: {
+          ...admin,
+          components: {
+            Field: {
+              path: '@studio123/payload-advanced-fields/reframe/client',
+              exportName: 'ReframeField',
+              clientProps: { aspectRatio },
+            },
+            ...(admin?.components ?? {}),
           },
-          ...(admin?.components ?? {}),
         },
+      } as UploadField,
+      {
+        name: 'focal',
+        type: 'json',
+        defaultValue: DEFAULT_FOCAL,
+        hooks: { beforeValidate: [({ value }) => normalizeFocal(value)] },
+        admin: { hidden: true },
       },
-    } as UploadField,
-    {
-      name: 'focal',
-      type: 'json',
-      defaultValue: DEFAULT_FOCAL,
-      hooks: { beforeValidate: [({ value }) => normalizeFocal(value)] },
-      admin: { hidden: true },
-    },
-  ],
-});
+    ],
+  };
+};

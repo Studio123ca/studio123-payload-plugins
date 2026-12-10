@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 - 2026-12-10
+
+- `reframeField()` now throws at config time if `aspectRatio` isn't a positive number or `width / height`, like `16 / 9`. Before, a value such as `16:9` was silently ignored by the browser and left the frame with no height.
+
 ## 2.1.0 - 2026-12-10
 
 - Added the Reframe Field: one admin field that uploads or picks an image or video, shows it in a frame at a set aspect ratio, and saves the focal point as editors drag it (or use the arrow keys). Hover to edit, replace or remove the media.

@@ -10,11 +10,13 @@ export const fields = [
     name: 'hero',
     label: 'Hero',
     relationTo: 'media', // default
-    aspectRatio: '16 / 9', // any CSS aspect-ratio, default '16 / 9'
+    aspectRatio: '16 / 9', // a positive number or 'width / height', default '16 / 9'
     required: true,
   }),
 ];
 ```
+
+`aspectRatio` is set by the developer, not editors. It must be a positive number (`'1'`, `'1.5'`) or `'width / height'` (`'4 / 5'`, `'2.35 / 1'`); anything else, like `'16:9'`, throws when the config loads, because the browser would ignore it and the frame would have no height.
 
 It stores a group with two fields, shown in the admin as one:
 
