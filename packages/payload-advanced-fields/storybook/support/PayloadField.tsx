@@ -82,12 +82,15 @@ function hydrateRows(formState: FormState, fields?: ClientField[]): FormState {
   return next;
 }
 
-function ValuePanel({ showError }: { showError: boolean }) {
+function ValuePanel({ showError, errorPath }: { showError: boolean; errorPath: string }) {
   useAllFormFields(); // re-render on every change
   const { dispatchFields, getData } = useForm();
   // Server errors are applied after local validation, just like an API response.
   const addError = () =>
-    dispatchFields({ type: 'ADD_SERVER_ERRORS', errors: [{ path, message: 'Example server validation error.' }] });
+    dispatchFields({
+      type: 'ADD_SERVER_ERRORS',
+      errors: [{ path: errorPath, message: 'Example server validation error.' }],
+    });
   return (
     <aside className="story-value">
       <div className="story-value__heading">
@@ -111,6 +114,7 @@ export function PayloadField({
   locale = 'en',
   fields,
   extraState,
+  errorPath = path,
 }: {
   children: ReactNode;
   args: FieldControls;
@@ -119,6 +123,8 @@ export function PayloadField({
   fields?: ClientField[];
   /** Sibling fields the story's field reads, keyed by path. */
   extraState?: FormState;
+  /** The field path a simulated server error is added to, when the field isn't at `example` itself. */
+  errorPath?: string;
 }) {
   const [reset, setReset] = useState(0);
   const storyKey = JSON.stringify([args, theme, locale, fields, extraState, reset]);
@@ -210,7 +216,7 @@ export function PayloadField({
               onSubmit={() => undefined}
             >
               <div className="story-canvas">{children}</div>
-              <ValuePanel showError={args.showError} />
+              <ValuePanel showError={args.showError} errorPath={errorPath} />
             </Form>
           </DocumentInfoProvider>
         </OperationProvider>

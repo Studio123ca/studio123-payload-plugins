@@ -3,6 +3,7 @@
 ## 2.1.1 - 2026-12-10
 
 - `reframeField()` now throws at config time if `aspectRatio` isn't a positive number or `width / height`, like `16 / 9`. Before, a value such as `16:9` was silently ignored by the browser and left the frame with no height.
+- The Reframe Field's frame now shows Payload's error border when the field has an error, as Payload's own fields do.
 
 ## 2.1.0 - 2026-12-10
 

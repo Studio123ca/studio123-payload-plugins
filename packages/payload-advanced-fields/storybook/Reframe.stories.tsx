@@ -22,7 +22,13 @@ const meta = {
     mediaID: { control: 'select', options: ['sample', ''], description: "'' shows the empty upload state." },
   },
   render: (args, { globals }) => (
-    <PayloadField args={args} theme={globals.theme} locale={globals.locale} extraState={state(args.mediaID)}>
+    <PayloadField
+      args={args}
+      theme={globals.theme}
+      locale={globals.locale}
+      extraState={state(args.mediaID)}
+      errorPath="example.media"
+    >
       <div style={{ maxWidth: 480 }}>
         <ReframeField
           path="example.media"

@@ -155,7 +155,7 @@ const ReframeField = (props: Props) => {
             aspectRatio,
             overflow: 'hidden',
             borderRadius: 'var(--field-border-radius)',
-            border: 'var(--stroke-width-small) solid var(--field-color-border)',
+            border: `var(--stroke-width-small) solid var(${showError ? '--field-color-border-error' : '--field-color-border'})`,
             background: 'var(--field-color-bg)',
             cursor: editable ? (dragging ? 'grabbing' : 'grab') : undefined,
             touchAction: 'none',
